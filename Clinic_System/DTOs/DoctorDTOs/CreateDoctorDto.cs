@@ -6,16 +6,12 @@ namespace Clinic_System.DTOs
 {
     public class CreateDoctorDto
     {
-        public string FullName { get; set; } = string.Empty;
-
-        public string Email { get; set; } = string.Empty;
-
-        public string Phone { get; set; } = string.Empty;
-
-        public DoctorTitle Title { get; set; }
-
+        public string FullName { get; set; }
+        public string Email { get; set; }
+        public string Phone { get; set; }
+        public string Title { get; set; }
         public int YearsOfExperience { get; set; }
-
+        public string ClinicName { get; set; }
         public int ClinicId { get; set; }
     }
 }

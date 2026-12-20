@@ -1,5 +1,6 @@
 ﻿
 using Clinic_System.Entities;
+using System.Linq.Expressions;
 
 namespace Clinic_System.Repositories.Interfaces
 {
@@ -30,5 +31,7 @@ namespace Clinic_System.Repositories.Interfaces
             TKey id,
             TEntity entity,
             CancellationToken ct = default);
+
+        Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default);
     }
 }
