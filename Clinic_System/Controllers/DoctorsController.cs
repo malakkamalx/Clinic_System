@@ -1,84 +1,82 @@
 ﻿
-//using Clinic_System.DTOs;
-//using Clinic_System.Services.Interfaces;
-//using Microsoft.AspNetCore.Mvc;
+using Clinic_System.DTOs;
+using Clinic_System.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
-//namespace Clinic_System.Controllers
-//{
-//    [ApiController]
-//    [Route("api/[controller]")]
-//    public class DoctorsController : ControllerBase
-//    {
-//        private readonly IDoctorService _doctorService;
+namespace Clinic_System.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class DoctorsController(IDoctorService doctorService) : ControllerBase
+    {
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult<IEnumerable<DoctorDto>>> GetAllAsync(
+            CancellationToken ct = default)
+        {
+            var result = await doctorService.GetAllAsync(ct);
+            return Ok(result);
+        }
 
-//        public DoctorsController(IDoctorService doctorService)
-//        {
-//            _doctorService = doctorService;
-//        }
+        [HttpGet("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<DoctorDto>> GetByIdAsync(
+            int id, CancellationToken ct = default)
+        {
+            var result = await doctorService.GetByIdAsync(id, ct);
 
-//        // GET: api/doctors
-//        [HttpGet]
-//        public async Task<ActionResult<IEnumerable<DoctorDto>>> GetAll(
-//            CancellationToken ct)
-//        {
-//            var doctors = await _doctorService.GetAllAsync(ct);
+            if (result is null)
+                return NotFound();
 
-//            return Ok(doctors);
-//        }
+            return Ok(result);
+        }
 
-//        // GET: api/doctors/5
-//        [HttpGet("{id:int}")]
-//        public async Task<ActionResult<DoctorDto>> GetById(
-//            int id, CancellationToken ct)
-//        {
-//            var doctor = await _doctorService.GetByIdAsync(id, ct);
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
+        public async Task<ActionResult<DoctorDto>> CreateAsync(
+            CreateDoctorDto dto, CancellationToken ct = default)
+        {
+            var result = await doctorService.CreateAsync(dto, ct);
 
-//            if (doctor == null)
-//                return NotFound();
+            if (result is null)
+                return BadRequest();
 
-//            return Ok(doctor);
-//        }
+            return CreatedAtAction(
+                nameof(GetByIdAsync),
+                new { id = result.Id },
+                result
+            );
+        }
 
-//        // POST: api/doctors
-//        [HttpPost]
-//        public async Task<ActionResult<DoctorDto>> Create(
-//            CreateDoctorDto dto, CancellationToken ct)
-//        {
-//            var doctor = await _doctorService.CreateAsync(dto, ct);
+        [HttpPut("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> UpdateAsync(
+            int id, UpdateDoctorDto dto, CancellationToken ct = default)
+        {
+            var result = await doctorService.UpdateAsync(id, dto, ct);
 
-//            if (doctor == null)
-//                return NotFound("Clinic not found.");
+            if (!result)
+                return NotFound();
 
-//            return CreatedAtAction(
-//                nameof(GetById),
-//                new { id = doctor.Id },
-//                doctor);
-//        }
+            return NoContent();
+        }
 
-//        // PUT: api/doctors/5
-//        [HttpPut("{id:int}")]
-//        public async Task<IActionResult> Update(
-//            int id, UpdateDoctorDto dto, CancellationToken ct)
-//        {
-//            var result = await _doctorService.UpdateAsync(id, dto, ct);
+        [HttpDelete("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeleteAsync(
+            int id, CancellationToken ct = default)
+        {
+            var result = await doctorService.DeleteAsync(id, ct);
 
-//            if (!result)
-//                return NotFound();
+            if (!result)
+                return NotFound();
 
-//            return NoContent();
-//        }
-
-//        // DELETE: api/doctors/5
-//        [HttpDelete("{id:int}")]
-//        public async Task<IActionResult> Delete(
-//            int id, CancellationToken ct)
-//        {
-//            var result = await _doctorService.DeleteAsync(id, ct);
-
-//            if (!result)
-//                return NotFound();
-
-//            return NoContent();
-//        }
-//    }
-//}
+            return NoContent();
+        }
+    }
+}

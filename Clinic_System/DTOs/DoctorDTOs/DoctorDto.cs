@@ -3,6 +3,7 @@ namespace Clinic_System.DTOs
 {
     public class DoctorDto
     {
+        public int Id { get; set; }
         public string FullName { get; set; }
         public string Title { get; set; }
         public string ClinicName { get; set; }

@@ -31,7 +31,7 @@ namespace Clinic_System.Controllers
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status409Conflict)]
-        public async Task<ActionResult<CreatePatientDto>> Create(CreatePatientDto dto, CancellationToken ct = default)
+        public async Task<ActionResult<PatientDto>> Create(CreatePatientDto dto, CancellationToken ct = default)
         {
             var result = await patientService.AddAsync(dto, ct);
             return CreatedAtAction("Get", new { id = result.Id }, result);

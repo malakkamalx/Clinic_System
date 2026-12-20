@@ -46,11 +46,11 @@ namespace Clinic_System.Services.Classes
 
         }
 
-        public async Task<bool> CreateAsync( CreateDoctorDto dto, CancellationToken ct = default)
+        public async Task<DoctorDto> CreateAsync( CreateDoctorDto dto, CancellationToken ct = default)
         {
             var doctor= _mapper.Map<Doctor>(dto);
             await _doctorRepository.AddAsync(doctor, ct);
-            return true;
+            return _mapper.Map<DoctorDto>(doctor); ;
 
         }
 
